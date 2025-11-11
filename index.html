@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treino ABC 2.1 💪</title>
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(160deg, #0a0a0a, #111);
+      color: #f5f5f5;
+      margin: 0;
+      padding: 15px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #00ff99;
+      text-shadow: 0 0 10px #00ff9966;
+      font-size: 1.7rem;
+    }
+
+    button#verProgresso {
+      background: #00ff99;
+      color: #111;
+      border: none;
+      padding: 10px 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button#verProgresso:hover {
+      background: #00cc77;
+      transform: scale(1.05);
+    }
+
+    .treino {
+      background: #1b1b1b;
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 10px #00ff9933;
+    }
+
+    h2 {
+      color: #00ff99;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #00ff9944;
+      padding-bottom: 5px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 10px;
+    }
+
+    li {
+      background: #222;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exercicio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .peso {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="number"] {
+      width: 70px;
+      background: #111;
+      color: #00ff99;
+      border: 1px solid #00ff9933;
+      border-radius: 5px;
+      text-align: center;
+      padding: 4px;
+    }
+
+    a.youtube {
+      color: #00ccff;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    a.youtube:hover {
+      color: #00ff99;
+    }
+
+    .subtitulo {
+      color: #ccc;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      background: #000;
+      color: #00ff99;
+      border: none;
+      padding: 8px;
+      font-size: 0.9rem;
+      border-radius: 5px;
+      resize: vertical;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+      li {
+        font-size: 0.95rem;
+      }
+      input[type="number"] {
+        width: 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Treino ABC 2.1 💪</h1>
+    <button id="verProgresso" onclick="window.location.href='progresso.html'">📈 Ver evolução de cargas</button>
+  </header>
+
+  <!-- Treino A -->
+  <div class="treino">
+    <h2>🅰️ Peito • Tríceps • Abdômen</h2>
+    <p class="subtitulo">Musculação (45 min)</p>
+    <ul id="treinoA">
+      <li data-exercicio="Supino reto">
+        <div class="exercicio-header">
+          <span>Supino reto — 4x8</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=gRVjAtPip0Y" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Supino inclinado">
+        <div class="exercicio-header">
+          <span>Supino inclinado — 3x10</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=8iPEnn-ltC8" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Crossover / Peck Deck">
+        <div class="exercicio-header">
+          <span>Crossover / Peck Deck — 3x12</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=taI4XduLpTk" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Tríceps testa">
+        <div class="exercicio-header">
+          <span>Tríceps testa — 3x10</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=efjvA1j5M3g" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Tríceps corda / banco">
+        <div class="exercicio-header">
+          <span>Tríceps corda / banco — 3x12</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=ASlJZPZkqGE" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Abdominal infra">
+        <div class="exercicio-header">
+          <span>Abdominal infra — 3x15</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=JB2oyawG9KI" target="_blank">▶️</a>
+        </div>
+      </li>
+      <li data-exercicio="Prancha">
+        <div class="exercicio-header">
+          <span>Prancha — 3x30 seg</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=ASdvN_XEl_c" target="_blank">▶️</a>
+        </div>
+      </li>
+    </ul>
+
+    <p class="subtitulo">Aeróbico (15 min)</p>
+    <ul>
+      <li>
+        Esteira inclinada — ritmo moderado (120–135 bpm)
+        <a class="youtube" href="https://www.youtube.com/watch?v=5UqCQaWTTuo" target="_blank">▶️</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Treino B -->
+  <div class="treino">
+    <h2>🅱️ Costas • Bíceps</h2>
+    <p class="subtitulo">Musculação (45 min)</p>
+    <ul id="treinoB">
+      <li data-exercicio="Puxada frente">
+        <div class="exercicio-header">
+          <span>Puxada frente — 4x10</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=CAwf7n6Luuc" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Remada curvada">
+        <div class="exercicio-header">
+          <span>Remada curvada — 3x8</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=vT2GjY_Umpw" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Remada baixa">
+        <div class="exercicio-header">
+          <span>Remada baixa — 3x10</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=GZbfZ033f74" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Rosca direta">
+        <div class="exercicio-header">
+          <span>Rosca direta — 3x10</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=ykJmrZ5v0Oo" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Rosca alternada">
+        <div class="exercicio-header">
+          <span>Rosca alternada — 3x12</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=av7-8igSXTs" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+    </ul>
+
+    <p class="subtitulo">Aeróbico (15 min)</p>
+    <ul>
+      <li>
+        Bicicleta ou escada — ritmo moderado
+        <a class="youtube" href="https://www.youtube.com/watch?v=1fFqSh2uqK8" target="_blank">▶️</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Treino C -->
+  <div class="treino">
+    <h2>🅲 Pernas • Ombros • Core</h2>
+    <p class="subtitulo">Musculação (45 min)</p>
+    <ul id="treinoC">
+      <li data-exercicio="Agachamento livre">
+        <div class="exercicio-header">
+          <span>Agachamento livre / Smith — 4x8</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=aclHkVaku9U" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Leg press">
+        <div class="exercicio-header">
+          <span>Leg press — 4x10</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=IZxyjW7MPJQ" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Cadeira extensora">
+        <div class="exercicio-header">
+          <span>Cadeira extensora — 3x12</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=sw1fD5xWTU0" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Mesa flexora">
+        <div class="exercicio-header">
+          <span>Mesa flexora — 3x12</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=lfw3ikC6D0Q" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Desenvolvimento com halter">
+        <div class="exercicio-header">
+          <span>Desenvolvimento com halter — 3x10</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=qEwKCR5JCog" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+      <li data-exercicio="Elevação lateral">
+        <div class="exercicio-header">
+          <span>Elevação lateral — 3x12</span>
+          <a class="youtube" href="https://www.youtube.com/watch?v=kDqklk1ZESo" target="_blank">▶️</a>
+        </div>
+        <div class="peso">
+          Peso atual (kg):
+          <input type="number" min="0" />
+        </div>
+      </li>
+    </ul>
+
+    <p class="subtitulo">Aeróbico (15 min)</p>
+    <ul>
+      <li>
+        HIIT leve — 30 seg corrida / 1 min caminhada × 10 ciclos
+        <a class="youtube" href="https://www.youtube.com/watch?v=ml6cT4AZdqI" target="_blank">▶️</a>
+      </li>
+    </ul>
+  </div>
+
+  <footer>
+    © 2025 TreinoABC2.1 — Projeto personalizado para Radamés Ribeiro
+  </footer>
+
+  <script>
+    const inputs = document.querySelectorAll('input[type="number"]');
+
+    // Carrega pesos salvos
+    inputs.forEach((input) => {
+      const nomeExercicio = input.closest("li").dataset.exercicio;
+      const valorSalvo = localStorage.getItem(nomeExercicio);
+      if (valorSalvo) input.value = valorSalvo;
+
+      // Salva alteração e registra histórico
+      input.addEventListener("input", () => {
+        const valor = input.value;
+        const registro = JSON.parse(localStorage.getItem("historico")) || {};
+        const hoje = new Date().toISOString().slice(0, 10);
+
+        if (!registro[nomeExercicio]) registro[nomeExercicio] = [];
+        registro[nomeExercicio].push({ data: hoje, peso: parseFloat(valor) });
+
+        localStorage.setItem("historico", JSON.stringify(registro));
+        localStorage.setItem(nomeExercicio, valor);
+      });
+    });
+  </script>
+</body>
+</html>
