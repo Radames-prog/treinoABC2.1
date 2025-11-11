@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolução de Cargas — TreinoABC2.1</title>
+  <link rel="icon" href="favicon.ico" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(160deg, #0a0a0a, #111);
+      color: #f5f5f5;
+      margin: 0;
+      padding: 15px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #00ff99;
+      text-shadow: 0 0 10px #00ff9966;
+      font-size: 1.7rem;
+    }
+
+    button#voltar {
+      background: #00ff99;
+      color: #111;
+      border: none;
+      padding: 10px 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 20px;
+    }
+
+    button#voltar:hover {
+      background: #00cc77;
+      transform: scale(1.05);
+    }
+
+    .grafico {
+      background: #1b1b1b;
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 10px #00ff9933;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 600px;
+      height: 250px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+      canvas {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📈 Evolução de Cargas</h1>
+    <button id="voltar" onclick="window.location.href='index.html'">⬅️ Voltar ao treino</button>
+  </header>
+
+  <div id="graficosContainer"></div>
+
+  <footer>© 2025 TreinoABC2.1 — Evolução de desempenho</footer>
+
+  <script>
+    function agruparPorSemana(dados) {
+      const semanas = {};
+      dados.forEach((r) => {
+        const data = new Date(r.data);
+        const ano = data.getFullYear();
+        const semana = Math.ceil(
+          ((data - new Date(ano, 0, 1)) / 86400000 + new Date(ano, 0, 1).getDay() + 1) / 7
+        );
+        const chave = ano + "-S" + semana;
+        if (!semanas[chave]) semanas[chave] = [];
+        semanas[chave].push(r.peso);
+      });
+      return Object.keys(semanas).map((k) => ({
+        semana: k,
+        media: semanas[k].reduce((a, b) => a + b, 0) / semanas[k].length,
+      }));
+    }
+
+    const historico = JSON.parse(localStorage.getItem("historico")) || {};
+    const container = document.getElementById("graficosContainer");
+
+    if (Object.keys(historico).length === 0) {
+      container.innerHTML =
+        "<p style='text-align:center;color:#ccc;'>Nenhum dado registrado ainda. Volte e registre seus pesos no treino!</p>";
+    } else {
+      Object.entries(historico).forEach(([exercicio, registros]) => {
+        const dadosSemanais = agruparPorSemana(registros);
+        if (dadosSemanais.length === 0) return;
+
+        const div = document.createElement("div");
+        div.className = "grafico";
+        div.innerHTML = `<h3 style='color:#00ff99;text-align:center;'>${exercicio}</h3><canvas></canvas>`;
+        container.appendChild(div);
+
+        const ctx = div.querySelector("canvas").getContext("2d");
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: dadosSemanais.map((d) => d.semana),
+            datasets: [
+              {
+                label: "Média semanal (kg)",
+                data: dadosSemanais.map((d) => d.media),
+                borderColor: "#00ff99",
+                backgroundColor: "rgba(0,255,153,0.2)",
+                tension: 0.4,
+                fill: true,
+                pointRadius: 5,
+                pointBackgroundColor: "#00ccff",
+              },
+            ],
+          },
+          options: {
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { color: "#f5f5f5" },
+                grid: { color: "#333" },
+              },
+              x: {
+                ticks: { color: "#f5f5f5" },
+                grid: { color: "#333" },
+              },
+            },
+            plugins: {
+              legend: { labels: { color: "#f5f5f5" } },
+            },
+          },
+        });
+      });
+    }
+  </script>
+</body>
+</html>
